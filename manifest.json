@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "Contrast Auditor — WCAG 2.1 SC 1.4.3",
+  "short_name": "Contrast Auditor",
+  "version": "1.0.0",
+  "description": "Professional WCAG 2.1 SC 1.4.3 Contrast (Minimum) auditor for accessibility professionals, government auditors, and QA engineers. Scans and crawls websites for text contrast compliance.",
+  "author": "ERTL Accessibility Team",
+
+  "icons": {
+    "16":  "assets/icons/icon16.png",
+    "32":  "assets/icons/icon32.png",
+    "48":  "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+
+  "action": {
+    "default_icon": {
+      "16":  "assets/icons/icon16.png",
+      "32":  "assets/icons/icon32.png",
+      "48":  "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_title": "Contrast Auditor — WCAG 1.4.3"
+  },
+
+  "background": {
+    "service_worker": "background/background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "utils/domUtils.js",
+        "utils/xpathUtils.js",
+        "utils/selectorUtils.js",
+        "utils/visibilityUtils.js",
+        "contrast-engine/colorExtractor.js",
+        "contrast-engine/contrastCalculator.js",
+        "contrast-engine/textClassifier.js",
+        "contrast-engine/exceptionDetector.js",
+        "crawler/siteCrawler.js",
+        "content/highlighter.js",
+        "content/overlay.js",
+        "content/sidebar.js",
+        "content/scanner.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "downloads"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/sidebar.html",
+        "ui/sidebar.css",
+        "ui/dashboard.js",
+        "export/csvExporter.js",
+        "export/xlsxExporter.js",
+        "export/htmlExporter.js",
+        "export/jsonExporter.js",
+        "export/pdfExporter.js",
+        "assets/icons/*",
+        "libs/xlsx.full.min.js",
+        "libs/jspdf.umd.min.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

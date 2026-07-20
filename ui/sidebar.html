@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrast Auditor — WCAG 2.1 SC 1.4.3</title>
+  <meta name="description" content="Professional WCAG 2.1 SC 1.4.3 Contrast (Minimum) Auditor for accessibility compliance.">
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+
+<div id="app" role="application" aria-label="WCAG 1.4.3 Contrast Auditor">
+
+  <!-- ══ Header ══════════════════════════════════════════════════════════════ -->
+  <header id="app-header" role="banner">
+    <div class="header-brand" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="url(#grad1)"/>
+        <text x="12" y="16" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" font-family="sans-serif">C</text>
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="header-title-block">
+      <h1 class="header-title">Contrast Auditor</h1>
+      <span class="header-subtitle">WCAG 2.1 SC 1.4.3</span>
+    </div>
+    <div class="header-actions" role="toolbar" aria-label="Header controls">
+      <button id="btn-toggle-overlay" class="icon-btn active" title="Toggle page overlays" aria-label="Toggle page overlays" aria-pressed="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button id="btn-theme" class="icon-btn" title="Toggle theme" aria-label="Toggle light/dark theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button id="btn-close" class="icon-btn" title="Close sidebar" aria-label="Close sidebar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress bar -->
+  <div id="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scan progress">
+    <div id="progress-bar"></div>
+  </div>
+
+
+
+  <!-- Scan status -->
+  <div id="scan-status" aria-live="polite" aria-atomic="true">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="scan-status-content">
+      <span id="scan-status-text">Initializing…</span>
+      <div id="scan-crawl-info" class="scan-crawl-info" hidden></div>
+    </div>
+    <div class="scan-controls" id="scan-controls">
+      <button id="btn-pause-scan" class="btn btn-xs btn-ghost" aria-label="Pause scan" title="Pause scan">⏸</button>
+      <button id="btn-stop-scan"  class="btn btn-xs btn-danger-sm" aria-label="Stop scan" title="Stop scan">⏹</button>
+    </div>
+  </div>
+
+  <!-- ══ Body ════════════════════════════════════════════════════════════════ -->
+  <main id="sidebar-body">
+
+    <!-- Welcome Screen -->
+    <section id="welcome-screen" aria-label="Welcome — start a contrast audit">
+      <div class="welcome-icon" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="23" fill="url(#wg1)" opacity="0.15"/>
+          <circle cx="24" cy="24" r="16" fill="url(#wg1)" opacity="0.25"/>
+          <text x="24" y="30" text-anchor="middle" fill="url(#wg1)" font-size="18" font-weight="900" font-family="sans-serif">C</text>
+          <defs>
+            <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2 class="welcome-title">WCAG 2.1 SC 1.4.3</h2>
+      <p class="welcome-standard">Contrast (Minimum) — Level AA</p>
+      <p class="welcome-desc">
+        Evaluate every text element on this page or across the entire website for contrast compliance.
+        Detects failures, large text exceptions, background images, and decorative text.
+      </p>
+
+      <!-- Thresholds info -->
+      <div class="threshold-cards" aria-label="WCAG 1.4.3 contrast thresholds">
+        <div class="threshold-card">
+          <span class="threshold-ratio">4.5:1</span>
+          <span class="threshold-label">Normal Text</span>
+        </div>
+        <div class="threshold-card threshold-card-large">
+          <span class="threshold-ratio">3:1</span>
+          <span class="threshold-label">Large Text ≥18pt</span>
+        </div>
+      </div>
+
+      <!-- Scan Options -->
+      <div class="scan-options-card">
+        <div class="scan-option-row">
+          <label class="toggle-label" for="chk-crawl-welcome">
+            <span class="toggle-label-text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+              Scan Entire Website
+            </span>
+            <input type="checkbox" id="chk-crawl-welcome" role="switch" aria-checked="false">
+            <span class="toggle-switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div id="crawl-options-welcome" class="crawl-options" hidden>
+          <label for="sel-max-pages-welcome" class="select-label">Max pages to crawl:</label>
+          <select id="sel-max-pages-welcome" class="styled-select" aria-label="Maximum pages to crawl">
+            <option value="10">10 pages</option>
+            <option value="25">25 pages</option>
+            <option value="50">50 pages</option>
+            <option value="100">100 pages</option>
+            <option value="0">Unlimited</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-run-welcome" class="btn btn-primary btn-full">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
+        Start Contrast Audit
+      </button>
+    </section>
+
+    <!-- Dashboard (shown after scan) -->
+    <section id="dashboard" hidden aria-label="Audit summary">
+
+      <!-- URL bar -->
+      <div class="url-bar">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="page-url-display" class="url-text" title=""></span>
+      </div>
+
+      <!-- Compliance score -->
+      <div class="compliance-section">
+        <div class="compliance-header">
+          <span class="compliance-label">Overall Compliance</span>
+          <span class="compliance-pct" id="compliance-pct" aria-label="Compliance score">—</span>
+        </div>
+        <div class="compliance-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Compliance percentage">
+          <div class="compliance-fill" id="compliance-fill"></div>
+        </div>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="stats-grid" role="list" aria-label="Audit statistics">
+        <div class="stat-card stat-fail" role="listitem">
+          <div class="stat-num" id="count-fail" aria-label="Failures">0</div>
+          <div class="stat-label">FAIL</div>
+        </div>
+        <div class="stat-card stat-warning" role="listitem">
+          <div class="stat-num" id="count-warning" aria-label="Warnings">0</div>
+          <div class="stat-label">WARNING</div>
+        </div>
+        <div class="stat-card stat-pass" role="listitem">
+          <div class="stat-num" id="count-pass" aria-label="Passed">0</div>
+          <div class="stat-label">PASS</div>
+        </div>
+        <div class="stat-card stat-total" role="listitem">
+          <div class="stat-num" id="count-total" aria-label="Total elements">0</div>
+          <div class="stat-label">TOTAL</div>
+        </div>
+      </div>
+
+      <!-- Extended stats row -->
+      <div class="ext-stats-row">
+        <div class="ext-stat">
+          <span class="ext-stat-label">Avg Ratio</span>
+          <span class="ext-stat-val" id="avg-ratio">—</span>
+        </div>
+        <div class="ext-stat">
+          <span class="ext-stat-label">Pages Scanned</span>
+          <span class="ext-stat-val" id="pages-scanned">1</span>
+        </div>
+        <div class="ext-stat">
+          <span class="ext-stat-label">Pages Failed</span>
+          <span class="ext-stat-val" id="pages-failed">—</span>
+        </div>
+        <div class="ext-stat">
+          <span class="ext-stat-label">Scan Time</span>
+          <span class="ext-stat-val" id="scan-time">—</span>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div id="dashboard-charts">
+        <div id="chart-pie-container" aria-label="PASS vs FAIL pie chart"></div>
+        <div id="chart-bars-container" aria-label="Findings by type bar chart"></div>
+      </div>
+
+    </section>
+
+    <!-- Toolbar (shown after scan) -->
+    <div id="toolbar" role="toolbar" aria-label="Audit controls" hidden>
+      <div class="toolbar-row">
+        <button id="btn-run-scan" class="btn btn-primary btn-sm" aria-label="Run new scan">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
+          Re-scan
+        </button>
+        <button id="btn-clear" class="btn btn-ghost btn-sm" aria-label="Clear results">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          Clear
+        </button>
+      </div>
+      <!-- Crawl controls in toolbar -->
+      <div class="toolbar-row toolbar-crawl-row">
+        <label class="toggle-label-sm" for="chk-crawl">
+          <input type="checkbox" id="chk-crawl" role="switch" aria-checked="false">
+          <span class="toggle-switch-sm" aria-hidden="true"></span>
+          <span>Crawl entire site</span>
+        </label>
+        <div id="crawl-opts-toolbar" class="crawl-opts-inline" hidden>
+          <label for="sel-max-pages" class="sr-only">Max pages</label>
+          <select id="sel-max-pages" class="styled-select-sm" aria-label="Maximum pages">
+            <option value="10">10 pg</option>
+            <option value="25">25 pg</option>
+            <option value="50">50 pg</option>
+            <option value="100">100 pg</option>
+            <option value="0">∞</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter / Search bar -->
+    <div id="filter-bar" role="search" aria-label="Filter and search findings" hidden>
+
+      <!-- Search input -->
+      <div class="search-wrap">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <label for="search-input" class="sr-only">Search findings</label>
+        <input type="search" id="search-input" placeholder="Search text, tag, XPath, URL…" autocomplete="off" spellcheck="false" aria-label="Search findings">
+        <button id="btn-clear-search" class="search-clear" aria-label="Clear search" hidden>✕</button>
+      </div>
+
+      <!-- Status filter chips -->
+      <div class="filter-chips" role="group" aria-label="Filter by status">
+        <button class="chip chip-all active" data-filter="ALL" aria-pressed="true">All</button>
+        <button class="chip chip-fail" data-filter="FAIL" aria-pressed="false">
+          <span class="chip-dot chip-dot-fail" aria-hidden="true"></span> FAIL
+        </button>
+        <button class="chip chip-warning" data-filter="WARNING" aria-pressed="false">
+          <span class="chip-dot chip-dot-warning" aria-hidden="true"></span> WARNING
+        </button>
+        <button class="chip chip-pass" data-filter="PASS" aria-pressed="false">
+          <span class="chip-dot chip-dot-pass" aria-hidden="true"></span> PASS
+        </button>
+      </div>
+
+      <!-- Category filter chips -->
+      <div class="filter-chips filter-chips-secondary" role="group" aria-label="Filter by element category">
+        <button class="chip-sm" data-category="LARGE_TEXT" aria-pressed="false">Large Text</button>
+        <button class="chip-sm" data-category="NORMAL_TEXT" aria-pressed="false">Normal Text</button>
+        <button class="chip-sm" data-category="BUTTON" aria-pressed="false">Buttons</button>
+        <button class="chip-sm" data-category="LINK" aria-pressed="false">Links</button>
+        <button class="chip-sm" data-category="FORM" aria-pressed="false">Forms</button>
+        <button class="chip-sm" data-category="TABLE" aria-pressed="false">Tables</button>
+        <button class="chip-sm" data-category="NAV" aria-pressed="false">Nav</button>
+        <button class="chip-sm" data-category="BG_IMAGE" aria-pressed="false">BG Image</button>
+      </div>
+
+      <!-- Sort row -->
+      <div class="sort-row">
+        <label for="sort-select" class="sort-label">Sort:</label>
+        <select id="sort-select" class="styled-select-sm" aria-label="Sort findings by">
+          <option value="ratio_asc">Ratio ↑ (worst first)</option>
+          <option value="ratio_desc">Ratio ↓</option>
+          <option value="dom">DOM Order</option>
+          <option value="element">Element Type</option>
+          <option value="status">Status</option>
+        </select>
+        <span id="results-count" aria-live="polite" aria-atomic="true" class="results-count"></span>
+      </div>
+    </div>
+
+    <!-- Findings list -->
+    <div id="findings-panel" role="list" aria-label="Contrast audit findings" aria-live="polite" hidden>
+      <div class="findings-empty" id="no-results-msg" hidden>
+        <div class="findings-empty-icon" aria-hidden="true">✅</div>
+        <p class="findings-empty-title">No matching findings</p>
+        <p class="findings-empty-text">Try adjusting your filters or search query.</p>
+      </div>
+    </div>
+
+    <!-- Export panel -->
+    <div id="export-panel" hidden aria-label="Export options">
+      <p class="export-label">Export Audit Report</p>
+      <div class="export-btns" role="group" aria-label="Export format options">
+        <button class="export-btn" data-format="json"  aria-label="Export as JSON">JSON</button>
+        <button class="export-btn" data-format="csv"   aria-label="Export as CSV">CSV</button>
+        <button class="export-btn" data-format="html"  aria-label="Export as HTML report">HTML</button>
+        <button class="export-btn" data-format="xlsx"  aria-label="Export as Excel workbook">XLSX</button>
+        <button class="export-btn" data-format="pdf"   aria-label="Export as PDF report">PDF</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══ Detail Panel (slides in) ════════════════════════════════════════════ -->
+  <aside id="detail-panel" role="complementary" aria-label="Finding detail" aria-hidden="true">
+    <div class="detail-header">
+      <button class="detail-back" id="detail-back" aria-label="Back to findings list">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <h2 class="detail-title" id="detail-title">Finding Detail</h2>
+      <span class="result-badge" id="detail-badge"></span>
+      <button class="detail-jump" id="detail-jump" title="Jump and highlight on page" aria-label="Jump and highlight on page">🎯</button>
+    </div>
+    <div class="detail-body" id="detail-body">
+      <!-- Populated by dashboard.js -->
+    </div>
+  </aside>
+
+</div><!-- /#app -->
+
+<!-- Scripts (load exporter libraries first) -->
+<script src="../libs/xlsx.full.min.js"></script>
+<script src="../libs/jspdf.umd.min.js"></script>
+<script src="../export/jsonExporter.js"></script>
+<script src="../export/csvExporter.js"></script>
+<script src="../export/htmlExporter.js"></script>
+<script src="../export/xlsxExporter.js"></script>
+<script src="../export/pdfExporter.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
